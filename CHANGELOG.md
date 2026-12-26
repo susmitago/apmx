@@ -12,6 +12,11 @@
   See [Approve a factory before its first
   run](https://danielmeppiel.github.io/apmx/docs/manage-policy/#approve-a-factory-before-its-first-run).
 
+### Fixed
+
+- **Elapsed times use the right form at the limits.** 59.6 seconds now reads `1m00s`
+  instead of `60s`, and 9.96 seconds reads `10s` instead of `10.0s`.
+
 ## 0.9.0 - 2026-12-25
 
 **0.8.0 and earlier have security gaps. Everyone should update.** Also new: an agent

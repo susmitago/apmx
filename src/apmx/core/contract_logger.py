@@ -103,13 +103,12 @@ def _check_excerpt(line: str) -> tuple[str, bool]:
 
 
 def _seconds(value: float) -> str:
-    value = max(0.0, value)
-    if value < 10:
-        return f"{value:.1f}s"
-    if value < 60:
-        return f"{value:.0f}s"
+    # Choose the form after rounding, so 9.96 is "10s" and 59.6 is "1m00s", not "10.0s" and "60s".
+    tenths = round(max(0.0, value), 1)
+    if tenths < 10:
+        return f"{tenths:.1f}s"
     minutes, seconds = divmod(round(value), 60)
-    return f"{minutes}m{seconds:02d}s"
+    return f"{minutes}m{seconds:02d}s" if minutes else f"{seconds}s"
 
 
 def _plural(count: int, word: str) -> str:

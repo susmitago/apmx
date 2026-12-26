@@ -366,6 +366,22 @@ def test_transcript_is_identical_across_visibility_layout_encoding_and_finalizat
             assert "        document: The supplied subject or check resources changed." in default
 
 
+@pytest.mark.parametrize(
+    "value,text",
+    [
+        (-1, "0.0s"),
+        (4, "4.0s"),
+        (9.94, "9.9s"),
+        (9.96, "10s"),
+        (59.4, "59s"),
+        (59.6, "1m00s"),
+        (119.7, "2m00s"),
+    ],
+)
+def test_elapsed_time_is_rounded_before_its_form_is_chosen(value, text):
+    assert contract_logger._seconds(value) == text
+
+
 def test_retained_telemetry_does_not_starve_human_heartbeat(capsys):
     logger = ContractLogger()
     _event(logger, "check_started", name="document")
